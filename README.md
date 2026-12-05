@@ -91,6 +91,7 @@ kickstart.pi/
     ├── installation.md                       ← MCP setup: native MCP + exa / context7 / searchcode
     ├── installation-open-tui.md              ← pi-open-tui TUI polish (global)
     ├── installation-rtk.md                   ← token-saving bash rewriter (global)
+    ├── installation-billion-context.md       ← conversation compression (global)
     ├── installation-matt-pocock-skills.md    ← engineering skills (global)
     ├── installation-subagents.md             ← pi-subagents (global)
     ├── installation-permission-system.md     ← permission gates for tools, bash, MCP, skills (project-local)
@@ -110,7 +111,7 @@ That's it. No `settings.json`, no agents, no bundled extensions — just the gui
 1. **Read `README.md` from top to bottom** — understand the philosophy and what's available.
 2. **Decide what goes in your `~/.pi/agent/settings.json`** — this repo ships no config by design. Set your preferred provider, model, and theme; pi walks you through this on first launch.
 3. **Configure the three MCP servers** — Pi has native MCP support; follow Step 2 and Step 3 of [`docs/installation.md`](docs/installation.md). They're what the global `AGENTS.md` queries.
-4. **Install the add-ons you want** — [pi-open-tui](docs/installation-open-tui.md), [rtk](docs/installation-rtk.md), [mattpocock/skills](docs/installation-matt-pocock-skills.md), [pi-subagents](docs/installation-subagents.md), [pi-permission-system](docs/installation-permission-system.md), [rpiv-todo](docs/installation-rpiv-todo.md), [ask-user-question](docs/installation-ask-user-question.md), [pi-lsp](docs/installation-pi-lsp.md), [agent-browser](docs/installation-agent-browser.md), and the bundled [design-image-to-code](docs/installation-design-image-to-code.md). All are global except pi-permission-system, which you install per project. Use `pi list` to see what's installed and `pi config` to enable or disable resources.
+4. **Install the add-ons you want** — [pi-open-tui](docs/installation-open-tui.md), [rtk](docs/installation-rtk.md), [billion-context](docs/installation-billion-context.md), [mattpocock/skills](docs/installation-matt-pocock-skills.md), [pi-subagents](docs/installation-subagents.md), [pi-permission-system](docs/installation-permission-system.md), [rpiv-todo](docs/installation-rpiv-todo.md), [ask-user-question](docs/installation-ask-user-question.md), [pi-lsp](docs/installation-pi-lsp.md), [agent-browser](docs/installation-agent-browser.md), and the bundled [design-image-to-code](docs/installation-design-image-to-code.md). All are global except pi-permission-system, which you install per project. Use `pi list` to see what's installed and `pi config` to enable or disable resources.
 5. **Customize the global `AGENTS.md`** — MCP usage hints, language preference, working style, skill routing.
 6. **Add project-level `AGENTS.md`** in repos that need it — project structure, tech stack, coding conventions.
 7. **Create your own prompt templates** in `.pi/prompts/` for repetitive workflows (`/your-command`).
@@ -177,6 +178,19 @@ https://raw.githubusercontent.com/fengye0926/kickstart.pi/refs/heads/main/docs/i
 
 `rtk init --agent pi --global` creates `~/.pi/agent/extensions/rtk.ts`, which pi auto-discovers on startup. The extension fails open: if `rtk` is missing, outdated, or a rewrite times out, the original command runs unchanged.
 
+### billion-context
+
+[billion-context](https://github.com/ranxianglei/billion-context) compresses the conversation itself: a local proxy inside pi rebuilds every request from live blocks plus summaries, folds tool results you have already used, and re-encodes oversized images on the way out. That is what stops a long design-to-code session from re-sending its whole image-laden history on every turn.
+
+Install at the **global** level. Paste this into pi:
+
+```
+Read the installation guide and follow it:
+https://raw.githubusercontent.com/fengye0926/kickstart.pi/refs/heads/main/docs/installation-billion-context.md
+```
+
+`pi install npm:billion-context` adds the extension to `~/.pi/agent/settings.json`, and the extension starts and owns its own local proxy — no launcher command, environment variables, or base-URL edits. Turn off pi's own auto-compaction (`"compaction": { "enabled": false }`) so two compressors don't fight over one history.
+
 ---
 
 ## Agentic Workflow
@@ -192,7 +206,7 @@ Read the installation guide and follow it:
 https://raw.githubusercontent.com/fengye0926/kickstart.pi/refs/heads/main/docs/installation-matt-pocock-skills.md
 ```
 
-Skills land in `~/.agents/skills/` and are symlinked into `~/.pi/agent/skills/`. Run `/skill:setup-matt-pocock-skills` once per repo to pick the issue tracker, triage labels, and where `CONTEXT.md` / ADRs live.
+Skills land once in `~/.agents/skills/`, which pi reads directly; agents that keep their own skills directory (Claude Code, Antigravity) get a symlink from there. Run `/skill:setup-matt-pocock-skills` once per repo to pick the issue tracker, triage labels, and where `CONTEXT.md` / ADRs live.
 
 ---
 

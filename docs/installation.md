@@ -123,7 +123,7 @@ When you install the bundled skill (see [Optional Extras](#optional-extras)), ad
 That's the core install. Everything else in this document is optional. Everything below installs at the **global** level — one install covers every project — except [pi-permission-system](installation-permission-system.md), which installs per project so its policy stays with the repository:
 
 - **Beautification** — [pi-open-tui](installation-open-tui.md)
-- **Token saving** — [rtk](installation-rtk.md)
+- **Token saving** — [rtk](installation-rtk.md), [billion-context](installation-billion-context.md)
 - **Agentic workflow** — [mattpocock/skills](installation-matt-pocock-skills.md)
 - **Session interaction** — [rpiv-todo](installation-rpiv-todo.md), [ask-user-question](installation-ask-user-question.md)
 - **Code intelligence** — [pi-lsp](installation-pi-lsp.md)
@@ -152,6 +152,7 @@ kickstart.pi is meant to be understood, not just installed.
 **Token saving:**
 
 - **[`docs/installation-rtk.md`](installation-rtk.md)** — rewrite verbose `bash` commands
+- **[`docs/installation-billion-context.md`](installation-billion-context.md)** — compress the conversation itself (folding, image rescale)
 
 **Agentic workflow:**
 
